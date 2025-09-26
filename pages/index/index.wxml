@@ -1,0 +1,108 @@
+<view class="container">
+  <!-- 预览区域 -->
+  <scroll-view class="preview-area" scroll-y>
+    <view class="preview-header">
+      <view class="preview-title">题目预览 ({{problems.length}}道)</view>
+    </view>
+
+    <view class="problems-list {{'columns-' + columnsValue}}" wx:if="{{problems.length > 0}}" style="grid-template-columns: repeat({{columnsValue}}, 1fr);">
+      <view class="problem-item" wx:for="{{problems}}" wx:key="index">
+        <text class="problem-text">{{item.displayText}}</text>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:else>
+      <view class="empty-state-icon">🧮</view>
+      <view class="empty-state-text">点击"生成题目"按钮创建数学题</view>
+    </view>
+  </scroll-view>
+
+  <!-- 参数设置区域 -->
+  <view class="settings-panel {{isCollapsed ? 'collapsed' : ''}}">
+    <view class="settings-header">
+      <view class="settings-title">题目设置</view>
+      <button class="toggle-btn" bindtap="toggleSettings">
+        <text>{{isCollapsed ? '展开设置' : '收起设置'}}</text>
+        <text>{{isCollapsed ? '↓' : '↑'}}</text>
+      </button>
+    </view>
+    <view class="settings-content {{isCollapsed ? 'collapsed' : ''}}">
+      <view class="setting-group">
+        <label class="setting-label">数值范围 (1-{{maxRange}})</label>
+        <view class="slider-container">
+          <slider
+                  class="slider"
+                  min="1"
+                  max="100"
+                  value="{{rangeValue}}"
+                  bindchange="onRangeChange"
+                  show-value="{{false}}"
+          />
+          <text class="slider-value">{{rangeValue}}</text>
+        </view>
+      </view>
+
+      <view class="setting-group">
+        <label class="setting-label">题目数量 (1-{{maxCount}})</label>
+        <view class="slider-container">
+          <slider
+                  class="slider"
+                  min="1"
+                  max="50"
+                  value="{{countValue}}"
+                  bindchange="onCountChange"
+                  show-value="{{false}}"
+          />
+          <text class="slider-value">{{countValue}}</text>
+        </view>
+      </view>
+
+      <view class="setting-group">
+        <label class="setting-label">每行题目数 (1-{{maxColumns}})</label>
+        <view class="slider-container">
+          <slider
+                  class="slider"
+                  min="1"
+                  max="{{maxColumns}}"
+                  value="{{columnsValue}}"
+                  bindchange="onColumnsChange"
+                  show-value="{{false}}"
+          />
+          <text class="slider-value">{{columnsValue}}</text>
+        </view>
+      </view>
+
+      <view class="setting-group">
+        <label class="setting-label">空白位置</label>
+        <radio-group class="radio-group" bindchange="onBlankPositionChange">
+          <label class="radio-option">
+            <radio value="first" checked="{{blankPosition === 'first'}}" /> 第一个数
+          </label>
+          <label class="radio-option">
+            <radio value="second" checked="{{blankPosition === 'second'}}" /> 第二个数
+          </label>
+          <label class="radio-option">
+            <radio value="result" checked="{{blankPosition === 'result'}}" /> 结果
+          </label>
+          <label class="radio-option">
+            <radio value="random" checked="{{blankPosition === 'random'}}" /> 随机
+          </label>
+        </radio-group>
+      </view>
+
+      <view class="setting-group">
+        <label class="setting-label">题目类型</label>
+        <picker
+                class="input-field"
+                range="{{problemTypes}}"
+                value="{{problemTypeIndex}}"
+                bindchange="onProblemTypeChange"
+        >
+          <view>{{problemTypes[problemTypeIndex]}}</view>
+        </picker>
+      </view>
+
+      <button class="generate-btn" bindtap="generateProblems">生成题目</button>
+    </view>
+  </view>
+</view>
